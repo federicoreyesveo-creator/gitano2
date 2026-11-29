@@ -57,13 +57,16 @@ export default function Hero() {
       img.style.top = `${E.y}px`;
       img.style.height = `${E.h}px`;
     };
+    // parseFloat: si algún valor llegara como texto ("40%"), que no rompa la página
+    const num = (v: unknown) => (typeof v === "number" ? v : parseFloat(String(v)) || 0);
     const render = () => {
-      const bx = (B.l / 100) * W, by = (B.t / 100) * H;
-      const bw = W * (1 - (B.l + B.r) / 100), bh = H * (1 - (B.t + B.b) / 100);
-      const sc = Math.max(bw / E.w, bh / E.h) * B.zs * B.zi;
+      const t = num(B.t), r = num(B.r), b = num(B.b), l = num(B.l);
+      const bx = (l / 100) * W, by = (t / 100) * H;
+      const bw = W * (1 - (l + r) / 100), bh = H * (1 - (t + b) / 100);
+      const sc = Math.max(bw / E.w, bh / E.h) * num(B.zs) * num(B.zi);
       const dx = bx + bw / 2 - (E.x + E.w / 2), dy = by + bh / 2 - (E.y + E.h / 2);
       img.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${sc.toFixed(5)})`;
-      photo.style.clipPath = `inset(${B.t.toFixed(3)}% ${B.r.toFixed(3)}% ${B.b.toFixed(3)}% ${B.l.toFixed(3)}%)`;
+      photo.style.clipPath = `inset(${t.toFixed(3)}% ${r.toFixed(3)}% ${b.toFixed(3)}% ${l.toFixed(3)}%)`;
     };
 
     // Posición del marco en % de la portada (se recalcula al cambiar el tamaño).
