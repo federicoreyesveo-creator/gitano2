@@ -6,13 +6,12 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  // Base de datos de reservas. Crear con: npx wrangler d1 create gitano-reservas
-  // y pegar aquí el database_id que devuelve.
+  // Base de datos de reservas (creada en Cloudflare el 2026-11-29).
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "gitano-reservas",
-      "database_id": "PEGAR-AQUI-EL-ID-DE-D1",
+      "database_id": "2daa5fe2-971d-4dbc-8248-fcb4b69d393c",
       "migrations_dir": "migrations"
     }
   ]
