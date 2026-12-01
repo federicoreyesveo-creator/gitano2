@@ -24,13 +24,14 @@
 /* Portada */
 /* Portada: la foto arranca del tamaño del marco del centro (Hero.tsx lo mide desde .va-frame)
    y al bajar crece hasta la pantalla completa. 100lvh: cubre lo que libera la barra del iPhone. */
-.va-hero { position: relative; height: 100svh; height: 100lvh; min-height: 560px; overflow: hidden; background: var(--bg); }
+.va-hero { position: relative; height: 100svh; height: 100lvh; min-height: 560px; overflow: hidden; background: var(--bg); --fw: clamp(200px, 21vw, 380px); --fh: calc(var(--fw) * 4 / 3); --cy: 50svh; }
 /* Hero.tsx mueve el recorte (clip-path) y la foto (transform): nada cambia de tamaño mientras se hace scroll, así no tiembla. */
-.va-photo { position: absolute; inset: 0; z-index: 1; overflow: hidden; clip-path: inset(30% 40% 30% 40%); }
+/* Desde el primer pintado (antes del JS) la foto ya ocupa exactamente el marco: el navegador la registra de una, a su tamaño real */
+.va-photo { position: absolute; inset: 0; z-index: 1; overflow: hidden; clip-path: inset(calc(var(--cy) - var(--fh) / 2) calc(50% - var(--fw) / 2) calc(100% - var(--cy) - var(--fh) / 2)); }
 .va-photo picture { display: contents; }
 .va-photo img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 40%; transform-origin: 50% 50%; will-change: transform; }
 .va-photo-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(26,28,31,0) 60%, rgba(26,28,31,.55)); opacity: 0; pointer-events: none; }
-.va-frame { position: absolute; left: 50%; top: calc(100svh / 2); transform: translate(-50%, -50%); width: clamp(200px, 21vw, 380px); aspect-ratio: 3 / 4; visibility: hidden; }
+.va-frame { position: absolute; left: 50%; top: var(--cy); transform: translate(-50%, -50%); width: var(--fw); aspect-ratio: 3 / 4; visibility: hidden; }
 .va-word { position: absolute; left: var(--g); top: 64px; z-index: 2; font-size: clamp(64px, 15vw, 260px); line-height: .8; overflow: hidden; padding-bottom: .04em; }
 /* Arrancan escondidas bajo su línea (como las deja la entrada): mientras carga la tipografía no hay salto visible.
    GSAP pone translate: none al animarlas. */
@@ -142,6 +143,7 @@
   .va-hero { height: calc(100svh - 56px); min-height: 520px; } /* sin franja vacía debajo del pie de portada */
   .va-hero { --fw: min(72vw, 40svh); --fh: calc(var(--fw) * 1.25); --cy: calc(50svh - 40px); --ws: min(19vw, 12svh); }
   .va-frame { width: var(--fw); aspect-ratio: 4 / 5; top: var(--cy); }
+
   .va-word { font-size: var(--ws); top: calc(var(--cy) - var(--fh) / 2 - var(--ws) * .55); }
   .va-word-r { transform: none; top: calc(var(--cy) + var(--fh) / 2 - var(--ws) * .3); }
   .va-hero-foot { top: calc(100svh - 150px); } /* deja lugar a la botonera fija */
