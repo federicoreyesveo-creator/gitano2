@@ -109,7 +109,7 @@ export default function Hero() {
       tl.fromTo(B, { ...inset() }, { ...open, duration: 1, ease: "power2.inOut", onUpdate: render }, 0)
         .fromTo(B, { zs: 1.12 }, { zs: 1, duration: 1, ease: "none", onUpdate: render }, 0)
         .to(q(".va-word-l"), { xPercent: -70, opacity: 0, duration: 0.8, ease: "power2.in" }, 0)
-        .to(q(".va-word-r"), { xPercent: 70, opacity: 0, duration: 0.8, ease: "power2.in" }, 0)
+        .to(q(".va-word-r span"), { xPercent: 70, opacity: 0, duration: 0.8, ease: "power2.in" }, 0)
         .to(q(".va-hero-foot"), { color: () => (mobile() ? "#1a1c1f" : "#e9e7e2"), borderColor: () => (mobile() ? "#1a1c1f" : "rgba(233,231,226,.6)"), duration: 0.3 }, 0.6)
         .to(q(".va-photo-shade"), { opacity: () => (mobile() ? 0 : 1), duration: 0.4 }, 0.6)
         .to({}, { duration: 0.25 });
@@ -119,9 +119,12 @@ export default function Hero() {
       const f = inset();
       const intro = gsap.timeline({ paused: true });
       intro
-        .fromTo(B, { t: 50, b: 50, l: f.l, r: f.r }, { ...f, duration: 1.4, ease: "expo.inOut", onUpdate: render }, 0)
-        .fromTo(B, { zi: 1.35 }, { zi: 1, duration: 2, ease: "expo.out", onUpdate: render }, 0)
-        .from(q(".va-word span"), { yPercent: 105, duration: 1.2, ease: "expo.out", stagger: 0.12 }, 0.15)
+        // immediateRender: false → mientras la pantalla de carga la tapa, la foto ya está pintada en el marco
+        // (así el navegador la cuenta como cargada enseguida); se cierra en línea recién al arrancar, todavía bajo el telón.
+        .fromTo(B, { t: 50, b: 50, l: f.l, r: f.r }, { ...f, duration: 1.4, ease: "expo.inOut", onUpdate: render, immediateRender: false }, 0)
+        .fromTo(B, { zi: 1.35 }, { zi: 1, duration: 2, ease: "expo.out", onUpdate: render, immediateRender: false }, 0)
+        // y: 0 → descarta el corrimiento con que arrancan en el CSS (translate) y las sube solo con yPercent
+        .fromTo(q(".va-word span"), { yPercent: 105, y: 0 }, { yPercent: 0, y: 0, duration: 1.2, ease: "expo.out", stagger: 0.12 }, 0.15)
         .from(q(".va-hero-foot > *"), { opacity: 0, y: 10, duration: 0.8, stagger: 0.08 }, 0.8);
       stopWaiting = onReady(() => intro.play());
     }, el);
@@ -145,6 +148,10 @@ export default function Hero() {
       </div>
       <div className="va-photo-shade" />
       <div className="va-frame" aria-hidden />
+      {/* sin JavaScript no hay entrada animada: las palabras van directo a su lugar */}
+      <noscript>
+        <style>{`.va-word span{translate:none}`}</style>
+      </noscript>
       <p className="va-word va-word-l" aria-hidden>
         <span>Gitano</span>
       </p>

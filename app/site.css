@@ -32,8 +32,13 @@
 .va-photo-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(26,28,31,0) 60%, rgba(26,28,31,.55)); opacity: 0; pointer-events: none; }
 .va-frame { position: absolute; left: 50%; top: calc(100svh / 2); transform: translate(-50%, -50%); width: clamp(200px, 21vw, 380px); aspect-ratio: 3 / 4; visibility: hidden; }
 .va-word { position: absolute; left: var(--g); top: 64px; z-index: 2; font-size: clamp(64px, 15vw, 260px); line-height: .8; overflow: hidden; padding-bottom: .04em; }
-.va-word span { display: block; }
-.va-word-r { left: auto; right: var(--g); top: calc(100svh - 84px); transform: translateY(-100%); }
+/* Arrancan escondidas bajo su línea (como las deja la entrada): mientras carga la tipografía no hay salto visible.
+   GSAP pone translate: none al animarlas. */
+.va-word span { display: block; translate: 0 105%; }
+@media (prefers-reduced-motion: reduce) { .va-word span { translate: none; } }
+.va-word-r span { display: inline-block; } /* la palabra se desliza sola, no la caja de borde a borde */
+/* ancho fijo de borde a borde y alineada a la derecha: cuando carga la tipografía la caja no se mueve (sin salto de diseño) */
+.va-word-r { left: var(--g); right: var(--g); text-align: right; top: calc(100svh - 84px); transform: translateY(-100%); }
 .va-hero-foot { position: absolute; z-index: 2; left: var(--g); right: var(--g); top: calc(100svh - 52px); display: flex; justify-content: space-between; align-items: end; border-top: 2px solid var(--ink); padding-top: 12px; }
 .va-hero-foot h1 { font-size: 14px; letter-spacing: .02em; }
 .va-hero-foot a { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; }
