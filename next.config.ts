@@ -8,6 +8,17 @@ const nextConfig: NextConfig = {
   // El CSS va dentro del HTML: el primer pintado no espera a descargar hojas de estilo aparte.
   experimental: { inlineCss: true },
   // Cabeceras de seguridad básicas (sin CSP para no romper GSAP ni los scripts en línea de Next).
+  // www.gitanostudio.com → gitanostudio.com (una sola dirección para Google)
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.gitanostudio.com" }],
+        destination: "https://gitanostudio.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

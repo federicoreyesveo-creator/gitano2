@@ -35,3 +35,11 @@ npm run dev                           # http://localhost:3101/reservar y /panel
 6. Apuntar el dominio al Worker.
 
 Sin `NEXT_PUBLIC_RESERVAS=on`, los botones del sitio siguen yendo a Fresha. Así se puede publicar sin apuro.
+
+
+## Publicación en gitanostudio.com (cuenta de Cloudflare de Gitano)
+
+- El sitio vive en la cuenta de Gitano (`account_id` en `wrangler.jsonc`), con `gitanostudio.com` y `www` como dominios propios; www redirige al dominio sin www.
+- **Ojo al publicar:** `.env.local` tiene `NEXT_PUBLIC_RESERVAS=on` para probar en local, y Next lo toma también al armar el sitio.
+  Mientras las reservas propias estén apagadas, publicar con la variable en `off`:
+  `NEXT_PUBLIC_RESERVAS=off npm run deploy` (en PowerShell: `$env:NEXT_PUBLIC_RESERVAS='off'; npm run deploy`).

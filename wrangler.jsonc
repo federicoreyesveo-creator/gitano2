@@ -1,17 +1,25 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gitano-studio",
+  // Cuenta de Cloudflare de Gitano (ahí está el dominio gitanostudio.com)
+  "account_id": "0ce0f11a3145750117bda7f6e1a64913",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  // Base de datos de reservas (creada en Cloudflare el 2026-11-29).
+  // Dominio propio: Cloudflare crea los registros DNS y el certificado solo. www redirige al dominio sin www (next.config.ts).
+  "routes": [
+    { "pattern": "gitanostudio.com", "custom_domain": true },
+    { "pattern": "www.gitanostudio.com", "custom_domain": true }
+  ],
+  "vars": { "SITE_URL": "https://gitanostudio.com" },
+  // Base de datos de reservas, en la cuenta de Gitano (creada el 2026-12-02).
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "gitano-reservas",
-      "database_id": "2daa5fe2-971d-4dbc-8248-fcb4b69d393c",
+      "database_id": "19bfedf3-cf06-4b33-bc78-afb85ff96312",
       "migrations_dir": "migrations"
     }
   ]
